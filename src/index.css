@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Archivo", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --color-halcy-ground: #f6f5f2;
+  --color-halcy-surface: #eceae6;
+  --color-halcy-surface-warm: #efebe4;
+  --color-halcy-ink: #141518;
+  --color-halcy-muted: #5e6066;
+  --color-halcy-oxblood: #6b2230;
+  --color-halcy-oxblood-dark: #521822;
+  --color-halcy-dark: #17181b;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #f6f5f2;
+    color: #141518;
+    font-family: "Archivo", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-feature-settings: "blwf" on, "cv03" on, "cv04" on, "cv09" on, "cv11" on;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #f6f5f2;
+    color: #141518;
+    overflow-x: hidden;
+  }
+}
+
+/* Exact Halcy display axis ("wdth" 118, "wght" 520) */
+.halcy-display {
+  font-family: "Archivo", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-variation-settings: "wdth" 118, "wght" 520;
+  letter-spacing: -0.04em;
+  line-height: 0.96;
+}
+
+.halcy-heading {
+  font-family: "Archivo", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-variation-settings: "wdth" 114, "wght" 520;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes socialFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes socialShimmer {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.social-float-btn {
+  animation: socialFloat 3.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.social-float-btn:hover {
+  animation-play-state: paused;
+}
+
+.social-float-btn .social-shimmer {
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.32) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translateX(-120%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.social-float-btn:hover .social-shimmer {
+  animation: socialShimmer 0.75s ease-out forwards;
+}
+
+@keyframes colourWaveFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes colourCardReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+  }
+}
+
+@keyframes colourPulseHalo {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 0.12;
+  }
+}
+
+@keyframes catalogGridEnter {
+  0% {
+    opacity: 0.45;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.colour-swatch-tile {
+  animation: colourCardReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease;
+}
+
+.colour-swatch-tile:hover {
+  transform: translateY(-6px);
+}
+
+.colour-swatch-tile .colour-swatch-block {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.colour-swatch-tile:hover .colour-swatch-block {
+  transform: scale(1.03);
+}
+
+.colour-swatch-tile .colour-swatch-sheen {
+  position: absolute;
+  inset: 0;
+  width: 65%;
+  background: linear-gradient(
+    105deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.38) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translateX(-140%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.colour-swatch-tile:hover .colour-swatch-sheen {
+  animation: socialShimmer 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.colour-swatch-tile .colour-wave-dot {
+  animation: colourWaveFloat 3.2s ease-in-out infinite;
+}
+
+.colour-active-halo {
+  animation: colourPulseHalo 2.2s ease-in-out infinite;
+}
+
+.catalog-grid-animate {
+  animation: catalogGridEnter 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
